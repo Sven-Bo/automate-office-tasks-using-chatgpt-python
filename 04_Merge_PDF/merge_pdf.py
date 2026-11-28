@@ -1,5 +1,5 @@
 import os
-from PyPDF2 import PdfMerger  # pip install PyPDF2
+from pypdf import PdfWriter  # pip install pypdf
 
 def merge_pdfs(cover_folder, draft_folder, output_folder):
     # Create the output folder if it doesn't exist
@@ -18,8 +18,8 @@ def merge_pdfs(cover_folder, draft_folder, output_folder):
         # Find the matching draft PDF with the same key
         matching_draft = [f for f in draft_pdfs if key in f][0]
 
-        # Create a PdfMerger object
-        merger = PdfMerger()
+        # Create a PdfWriter object (PyPDF2's PdfMerger was removed in pypdf)
+        merger = PdfWriter()
 
         # Add the cover and draft PDFs to the merger
         merger.append(f'{cover_folder}/{pdf}')
@@ -27,6 +27,7 @@ def merge_pdfs(cover_folder, draft_folder, output_folder):
 
         # Write the merged PDF to the output folder
         merger.write(f'{output_folder}/{matching_draft}')
+        merger.close()
 
     print(f'Merged {len(cover_pdfs)} PDFs to {output_folder}')
 

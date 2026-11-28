@@ -5,6 +5,9 @@ Next, we'll look at how to use ChatGPT and Python to create interactive charts b
 As a bonus, we'll also take a look at how to use ChatGPT to write emails for you so you don't have to.
 Overall, this video will give you a good idea of how you can use ChatGPT and Python to automate some of those repetitive tasks that take up so much of your time.
 
+## Updated November 2026
+`04_Merge_PDF/merge_pdf.py` now uses **pypdf** instead of PyPDF2. PyPDF2 is no longer maintained and its `PdfMerger` class does not exist in pypdf, the library that replaced it. The script now creates a `PdfWriter`, appends the cover and the draft, writes the merged file and closes the writer. Install it with `pip install pypdf`. Tested with pypdf 7.2 on Python 3.12. The video still shows the PyPDF2 version.
+
 ## Live website with all the ChatGPT prompts
 https://automate-office-chatgpt.streamlit.app/
 
